@@ -1,0 +1,120 @@
+/* UI Menu Buttons Appearance */
+.menu-btn,
+.action-btn {
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.menu-btn {
+  background-color: #151e3f;
+  color: white;
+}
+
+.menu-btn:hover {
+  background-color: #121a35;
+}
+/* Modal Overlay Layer */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75); /* Darken back canvas background */
+  display: none; /* Invisible by default configuration */
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+/* Active Visible State Trigger Class Helper */
+.modal-overlay.active {
+  display: flex;
+}
+
+/* Main Centered Panel Container */
+.modal-box {
+  background-color: #2a2a35;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 450px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid #3f3f52;
+}
+
+/* Close Exit Icon Position rules */
+.close-icon {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #a0a0b0;
+  transition: color 0.1s ease;
+}
+
+.close-icon:hover {
+  color: #ef4444;
+}
+
+.modal-title {
+  margin-top: 0;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #3f3f52;
+  padding-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+/* Option Row Layout Management Flex Grid spacing rules */
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.setting-row label {
+  font-size: 1.05rem;
+  color: #e2e8f0;
+}
+
+/* Game settings dynamic UI sizing rules */
+.setting-row input[type="range"],
+.setting-row select {
+  width: 60%;
+  padding: 8px;
+  background: #1e1e24;
+  border: 1px solid #4f46e5;
+  color: white;
+  border-radius: 6px;
+}
+
+.setting-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #4f46e5;
+}
+
+/* Footer Bottom Section Layout container definitions */
+.modal-footer {
+  margin-top: 30px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: white;
+  width: 100%;
+}
+
+.save-btn:hover {
+  background-color: #059669;
+}

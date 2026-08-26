@@ -1,0 +1,218 @@
+body {
+  background-color: #151e3f;
+  color: white;
+  font-family: Orbitron, Saira, Arial, Helvetica, sans-serif;
+  margin: 20px;
+}
+.title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  letter-spacing: 4px;
+  font-weight: bold;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 0 10px #00ff00;
+  animation: glow 1.5s ease-in-out 1s infinite alternate-reverse;
+}
+
+@keyframes glow {
+  0% {
+    text-shadow: 0 0 100px #ffd43b;
+  }
+  50% {
+    text-shadow: 0 0 50px #a855f7;
+  }
+
+  100% {
+    text-shadow: 0 0 25px #38bdf8;
+  }
+}
+
+main {
+  text-align: center;
+}
+
+body,
+html {
+  cursor: url("../assets/cursor/rock-cursor.png"), auto;
+}
+
+.move-icon {
+  height: 50px;
+}
+
+.rock-move-button,
+.paper-move-button,
+.scissors-move-button {
+  margin-left: 20px;
+  background-color: #121a35;
+  border: 5px solid white;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-right: 10px;
+  cursor: url("../assets/cursor/paper-pointer.png"), pointer;
+  transition: all 0.5s ease;
+  position: relative;
+}
+/*
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.rock-move-button::after,
+.rock-move-button::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-image: conic-gradient(
+    from var(--angle),
+    white,
+    #ffd43b,
+    yellow,
+    white
+  );
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: -1;
+  border-radius: 50%;
+  padding: 10px;
+  animation: 3s spin linear infinite;
+}
+.rock-move-button::before {
+  filter: blur(1.5rem);
+  opacity: 0.5;
+}
+
+@keyframes spin {
+  from {
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
+}
+  */
+
+.rock-move-button:hover {
+  transform: translateY(-6px) scale(1.08);
+  background-color: #ffd43b;
+  box-shadow: 0 10px 10px 8px rgba(255, 255, 0, 0.2);
+}
+.paper-move-button:hover {
+  transform: translateY(-6px) scale(1.08);
+  background-color: #38bdf8;
+  box-shadow: 0 10px 10px 8px rgba(135, 236, 206, 0.2);
+}
+.scissors-move-button:hover {
+  transform: translateY(-6px) scale(1.08);
+  background-color: #a855f7;
+  box-shadow: 0 10px 10px 8px rgba(128, 0, 128, 0.3);
+}
+
+.result {
+  font-weight: bold;
+  font-size: 25px;
+  margin-top: 50px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.score {
+  margin-top: 60px;
+}
+
+.reset-score-button,
+.auto-play-button {
+  font-family: Orbitron, Saira, Arial, Helvetica, sans-serif;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 0 20px rgba(30, 136, 255, 0.4),
+    0 6px 20px rgba(0, 0, 0, 0.3);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 10px;
+  font-size: 16px;
+  cursor: url("../assets/cursor/paper-pointer.png"), pointer;
+  border-radius: 5px;
+  font-weight: 500;
+  text-shadow: 1px 1px 1px #b3b3b3;
+}
+.reset-score-button:active,
+.auto-play-button:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow: 0px 2px 0px #111;
+}
+
+.popup-container {
+  width: 100%;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.verify-message {
+  display: block;
+}
+
+.yes-confirmation-button,
+.no-confirmation-button {
+  border-radius: 5px;
+}
+.yes-confirmation-button {
+  background: linear-gradient(135deg, #ff5f6d, #d7263d);
+}
+.no-confirmation-button {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+}
+
+.popup {
+  width: 400px;
+  background-color: #2a2a35;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 10px;
+  position: absolute;
+  left: 0px;
+  transform: translate(-50px, -50px) scale(0.1);
+  text-align: center;
+  color: white;
+  visibility: hidden;
+  transition:
+    transform 0.4s,
+    left 0.4s;
+}
+
+.open-popup {
+  visibility: visible;
+  left: 40%;
+  bottom: 40%;
+  transform: translate(-50px, -50px) scale(1);
+}
+
+.popup button {
+  font-family: Orbitron, Saira, Arial, Helvetica, sans-serif;
+  cursor: url("../assets/cursor/paper-pointer.png"), pointer;
+  margin: 5px;
+  padding: 8px 15px;
+  font-weight: 500;
+  width: 50%;
+  color: rgb(255, 255, 255);
+  border: none;
+  font-size: 16px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  text-shadow: 1px 1px 1px #b3b3b3;
+}
+.popup button:active {
+  transform: translateY(4px);
+  box-shadow: 0px 2px 0px #111;
+}
+header img {
+  max-width: 300px;
+  max-height: 300px;
+}

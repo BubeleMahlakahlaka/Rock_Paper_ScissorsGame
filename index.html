@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock Paper Scissors</title>
+    <link rel="icon" type="image/png" href="assets/images/RPS-icon.png" />
+
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/modal.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Varela+Round&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Saira:ital,wght@0,100..900;1,100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Varela+Round&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div>
+      <p class="title">Rock Paper Scissors</p>
+      <button id="openOptionsBtn" class="menu-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+  <circle cx="12" cy="12" r="3"/>
+</svg>
+      </button>
+    </div>
+
+    <main>
+      <button class="rock-move-button js-rock-button">
+        <img class="move-icon" src="assets/images/Rock.png" />
+      </button>
+
+      <audio
+        class="click-sound"
+        src="assets/sounds/interface-click.wav"
+      ></audio>
+
+      <button class="paper-move-button js-paper-button">
+        <img class="move-icon" src="assets/images/Paper.png" />
+      </button>
+
+      <button class="scissors-move-button js-scissors-button">
+        <img class="move-icon" src="assets/images/Scissors.png" />
+      </button>
+
+      <p class="js-result result"></p>
+      <p class="js-moves"></p>
+
+      <p class="js-score score"></p>
+
+      <button class="reset-score-button js-reset-button">Reset Score</button>
+
+      <button class="auto-play-button js-autoPlay-button">Auto Play</button>
+
+      <div class="popup-container">
+        <div class="popup js-popup">
+          <p>Are you sure you want to reset the score?</p>
+          <button class="yes-confirmation-button">yes</button>
+
+          <button class="no-confirmation-button">no</button>
+        </div>
+      </div>
+    </main>
+
+     <div id="optionsModal" class="modal-overlay">
+        <!-- Actual Modal Box -->
+        <div class="modal-box">
+          <span id="closeOptionsBtn" class="close-icon">&times;</span>
+            <h2 class="modal-title">Settings</h2>
+            
+            <div class="modal-body">
+                <!-- Audio Setting Group -->
+                 <div class="setting-row"> 
+                  <label for="soundFx">SoundFx</label>
+                  <input type="checkbox" id="soundFx">
+                 </div>
+
+                <div class="setting-row">
+                    <label for="volumeSlider">Master Volume</label>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="80">
+                </div>
+
+                <div class="modal-footer">
+                <button id="saveOptionsBtn" class="action-btn save-btn">Save Settings</button>
+            </div>
+        </div>
+      </div>
+        
+        
+
+    <script src="js/app.js"></script>
+    <script src="js/modal.js"></script>
+  </body>
+</html>
